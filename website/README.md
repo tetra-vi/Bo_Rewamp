@@ -32,13 +32,24 @@ node tools/build.js
 - `tools/lib.js`: header, footer, contact details (`SITE`), packages and prices (`PACKAGES`), comparison table (`COMPARE`), icons
 - `tools/services.js`: content of the 5 service pages
 - `tools/build.js`: home, about, services, pricing, forms, contact, legal pages
-- `assets/css/style.css`: all styling (colour variables at the top)
-- `assets/js/main.js`: menu, animations, dashboard clock, form handling
+- `assets/css/style.css`: layout and styling, colour variables at the top, phone rules at the bottom
+- `assets/css/motion.css`: comparison tables, package cards, hover effects and animations
+- `assets/js/main.js`: menu, scroll animations, count-ups, card tilt and spotlight, dashboard clock, form handling
+- `tools/static/`: files copied as-is into `dist/` (`send.php`, `.htaccess`, `robots.txt`). `sitemap.xml` is generated.
 - The legal pages are generated from the text extracted from the live site in `../bontech-site/pages/`. "[Company Name]" is replaced with "BonTech Security".
+
+Only images that a page uses are copied into `dist/`.
 
 Preview locally: `node tools/serve.js`, then open http://localhost:4173 (it also fakes `send.php` so forms can be tested).
 
-**Deploying:** see [DEPLOY.md](DEPLOY.md). Upload package: `bontech-website-upload.zip`.
+### Image helpers
+
+Both are one-off scripts with no dependencies. Their output is already in `assets/img/`.
+
+- `node tools/make-light-logo.js assets/img/logo.png assets/img/logo-light.png` turns the grey logo light for dark backgrounds.
+- `node tools/make-thumbs.js 240 assets/img/pkg-entry.png assets/img/pkg-entry-sm.png` makes the package badge thumbnails. The full-size badges are not in the repository.
+
+**Deploying:** see [DEPLOY.md](DEPLOY.md). The upload package `bontech-website-upload.zip` is not in the repository; build it with `tar.exe -a -cf bontech-website-upload.zip -C dist .` after running the build.
 
 ## Notes
 
