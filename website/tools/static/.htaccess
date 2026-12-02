@@ -1,0 +1,65 @@
+# BonTech Security — static site config for Hostinger (Apache / LiteSpeed)
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Force HTTPS and the bare domain (bontech.fr)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://bontech.fr/$1 [R=301,L]
+
+# --- Old WordPress addresses -> new pages (keeps Google rankings and old links working) ---
+RewriteRule ^about-us/?$                                   /about.html [R=301,L]
+RewriteRule ^services/?$                                   /services.html [R=301,L]
+RewriteRule ^services/24-7-cctv-monitoring/?$              /service-24-7-cctv-monitoring.html [R=301,L]
+RewriteRule ^services/immediate-incident-detection-alerts/?$ /service-incident-detection-alerts.html [R=301,L]
+RewriteRule ^services/system-health-monitoring/?$          /service-system-health-monitoring.html [R=301,L]
+RewriteRule ^services/event-based-monitoring/?$            /service-event-based-monitoring.html [R=301,L]
+RewriteRule ^services/ai-based-video-analytics/?$          /service-ai-video-analytics.html [R=301,L]
+RewriteRule ^(pricing-plan|shop|cart|checkout|product-category/.*|product/.*)/?$ /pricing.html [R=301,L]
+RewriteRule ^(contacts|contact)/?$                         /contact.html [R=301,L]
+RewriteRule ^request-quote/?$                              /request-quote.html [R=301,L]
+RewriteRule ^request-demo/?$                               /request-demo.html [R=301,L]
+RewriteRule ^service-monitoring/?$                         /request-quote.html [R=301,L]
+RewriteRule ^terms/?$                                      /terms.html [R=301,L]
+RewriteRule ^privacy-policy/?$                             /privacy-policy.html [R=301,L]
+RewriteRule ^data-policy/?$                                /data-policy.html [R=301,L]
+RewriteRule ^(why-choose-us|our-team(/.*)?|faqs)/?$        /about.html [R=301,L]
+# Customer login/account pages from WordPress -> home (client area and shop were not in use; retired)
+RewriteRule ^(my-account|account|login|register-2|user|members|logout|password-reset|client-site-information)/?$ / [R=301,L]
+# Template demo content that was never BonTech's (blog, portfolio, theme demos) -> home
+RewriteRule ^(blog|hello-world|sample-page|typography|elements|coming-soon|home-2|portfolio[^/]*|portfolio-category/.*|portfolio/.*|category/.*|tag/.*|type/.*|author/.*)/?$ / [R=301,L]
+RewriteRule ^(the-future-of-ecommerce-business|how-to-make-your-ios-13-compatible|how-to-make-website-wcag-compliant|the-next-big-challenge-for-content-marketer|the-future-of-enterprise-api-development|tackling-the-changes-of-retail-industry|building-data-analytics-software|you-have-a-great-business-idea-2|plan-your-project-with-your-software)/?$ / [R=301,L]
+# Old WordPress system files
+RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php|wp-sitemap.*\.xml|feed)(/.*)?$ / [R=301,L]
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json application/xml
+</IfModule>
+
+# Browser caching
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType text/css "access plus 7 days"
+ExpiresByType application/javascript "access plus 7 days"
+ExpiresByType text/javascript "access plus 7 days"
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>

@@ -1,0 +1,34 @@
+# Build output: regenerate with `node website/tools/build.js`
+website/dist/
+*.zip
+
+# Local editor / tool settings
+.claude/
+.vscode/
+.idea/
+
+# Original images downloaded from the old site (the ones in use live in website/assets/img)
+bontech-site/assets/
+
+# Pages scraped from the old WordPress site: only the legal pages feed the build
+bontech-site/pages/*
+!bontech-site/pages/terms.md
+!bontech-site/pages/privacy-policy.md
+!bontech-site/pages/data-policy.md
+
+# Dependencies, secrets, OS and temp files
+node_modules/
+.env
+.env.*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Full-size package badges: only the generated pkg-*-sm.png thumbnails are used by the site
+website/assets/img/pkg-entry.png
+website/assets/img/pkg-mid.png
+website/assets/img/pkg-standard.png
+website/assets/img/pkg-enterprise.png
+website/assets/img/pkg-premium.png
