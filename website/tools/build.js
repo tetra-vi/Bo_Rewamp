@@ -49,7 +49,7 @@ const dashboard = () => `
 
 const servicesCards = () => `<div class="grid g-3">
   ${SERVICES.map(s => `<a class="card reveal" href="${s.file}">${ico(s.icon)}<h3>${s.nav}</h3><p>${s.short}</p><span class="more">Learn more ${icon('arrow')}</span></a>`).join('')}
-  <a class="card reveal" href="request-quote.html" style="background:linear-gradient(160deg,rgba(56,174,232,.18),rgba(12,32,50,.6));border-color:rgba(56,174,232,.4)">${ico('target')}<h3>Not sure what you need?</h3><p>Tell us about your premises and cameras. We'll recommend the right package for your business.</p><span class="more">Get a recommendation ${icon('arrow')}</span></a>
+  <a class="card card-accent reveal" href="request-quote.html">${ico('target')}<h3>Not sure what you need?</h3><p>Tell us about your premises and cameras. We'll recommend the right package for your business.</p><span class="more">Get a recommendation ${icon('arrow')}</span></a>
 </div>`;
 
 const AUDIENCE = [['store', 'Shops'], ['building', 'Offices'], ['warehouse', 'Warehouses'], ['factory', 'Factories'], ['home', 'Apartments'], ['hardhat', 'Construction sites'], ['globe', 'Multi-site businesses']];
@@ -192,7 +192,7 @@ ${pageHero({ banner: 'banner-about.webp', crumbs: 'About Us', eyebrow: 'About Bo
        ['lock', 'Confidentiality', 'Footage and client data are seen only by authorised staff, used only for lawful security purposes, and never sold.'],
        ['award', 'Professionalism', 'Clear procedures, trained operators and documented incidents, every time.']]
       .map(([i, t, p]) => `<div class="card reveal">${ico(i)}<h3>${t}</h3><p>${p}</p></div>`).join('')}
-    <a class="card reveal" href="contact.html" style="background:linear-gradient(160deg,rgba(56,174,232,.18),rgba(12,32,50,.6));border-color:rgba(56,174,232,.4)">${ico('message')}<h3>Talk to our team</h3><p>Questions about BonTech? We answer all enquiries within 24 hours on business days.</p><span class="more">Contact us ${icon('arrow')}</span></a>
+    <a class="card card-accent reveal" href="contact.html">${ico('message')}<h3>Talk to our team</h3><p>Questions about BonTech? We answer all enquiries within 24 hours on business days.</p><span class="more">Contact us ${icon('arrow')}</span></a>
   </div>
 </div></section>
 
@@ -214,12 +214,12 @@ ${pageHero({ banner: 'banner-about.webp', crumbs: 'About Us', eyebrow: 'About Bo
     <div class="chip-row" style="margin-top:24px">${AUDIENCE.map(([i, t]) => `<span class="chip">${icon(i)}${t}</span>`).join('')}</div>
   </div>
   <ul class="check-list reveal">
-    <li><div><b style="color:#fff">Human-verified alerts</b><br><span class="muted">Fewer false alarms, faster real response.</span></div></li>
-    <li><div><b style="color:#fff">Works with your existing cameras</b><br><span class="muted">No need to replace equipment you already own.</span></div></li>
-    <li><div><b style="color:#fff">Clear monthly pricing</b><br><span class="muted">Five packages from €310 to €1,800 per month.</span></div></li>
-    <li><div><b style="color:#fff">AI included</b><br><span class="muted">Sabotage, loud sound and face mask detection free on every plan.</span></div></li>
-    <li><div><b style="color:#fff">Protection in your pocket</b><br><span class="muted">Live view, alerts and system health in the BonTech app.</span></div></li>
-    <li><div><b style="color:#fff">Privacy built in</b><br><span class="muted">GDPR-aligned <a href="privacy-policy.html">Privacy</a> and <a href="data-policy.html">Data</a> policies.</span></div></li>
+    <li><div><b class="t-head">Human-verified alerts</b><br><span class="muted">Fewer false alarms, faster real response.</span></div></li>
+    <li><div><b class="t-head">Works with your existing cameras</b><br><span class="muted">No need to replace equipment you already own.</span></div></li>
+    <li><div><b class="t-head">Clear monthly pricing</b><br><span class="muted">Five packages from €310 to €1,800 per month.</span></div></li>
+    <li><div><b class="t-head">AI included</b><br><span class="muted">Sabotage, loud sound and face mask detection free on every plan.</span></div></li>
+    <li><div><b class="t-head">Protection in your pocket</b><br><span class="muted">Live view, alerts and system health in the BonTech app.</span></div></li>
+    <li><div><b class="t-head">Privacy built in</b><br><span class="muted">GDPR-aligned <a href="privacy-policy.html">Privacy</a> and <a href="data-policy.html">Data</a> policies.</span></div></li>
   </ul>
 </div></section>
 
@@ -275,7 +275,7 @@ ${pageHero({ banner: s.banner, crumbs: `<a href="services.html">Services</a> / $
     ${s.intro.map(p => `<p class="lead">${p}</p>`).join('')}
   </div>
   <div class="panel reveal" style="padding:30px">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px">${ico(s.icon)}<div><b style="color:#fff;display:block">${s.nav}</b><span class="muted" style="font-size:.88rem">At a glance</span></div></div>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px">${ico(s.icon)}<div><b class="t-head" style="display:block">${s.nav}</b><span class="muted" style="font-size:.88rem">At a glance</span></div></div>
     <div class="flow">${s.glance.map(([k, v]) => `<div class="flow-item" style="grid-template-columns:1fr;padding:14px 18px"><div><p style="font-size:.8rem;text-transform:uppercase;letter-spacing:.12em">${k}</p><b>${v}</b></div></div>`).join('')}</div>
   </div>
 </div></section>

@@ -1,0 +1,149 @@
+/* BonTech Security — light ("whitish") bands.
+   Every .section-alt becomes an off-white section, so pages alternate between deep navy and white.
+   Hero, call-to-action boxes, footer and the device mock-ups stay dark.
+   Loaded after style.css and motion.css. */
+
+/* ---------- Palette inside light bands ---------- */
+.section-alt {
+  --bg: #f3f7fa;
+  --bg-2: #ffffff;
+  --bg-3: #eaf1f6;
+  --panel: #ffffff;
+  --panel-solid: #ffffff;
+  --line: rgba(14, 46, 76, .10);
+  --line-strong: rgba(14, 46, 76, .18);
+  --text: #2b3843;
+  --muted: #5d6a75;
+  --heading: #0b1f33;
+  --grey-light: #6c6667;      /* logo grey, darkened for small labels on white */
+  --blue-ink: #1579b5;          /* logo blue, deepened so text stays readable on white */
+  --blue-soft: rgba(56, 174, 232, .10);
+  --shadow: 0 24px 50px -28px rgba(11, 31, 51, .35);
+  --card-shadow: 0 1px 2px rgba(11, 31, 51, .05), 0 8px 24px -16px rgba(11, 31, 51, .18);
+  color: var(--text);
+  background:
+    radial-gradient(900px 420px at 92% 0%, rgba(56, 174, 232, .12), transparent 60%),
+    radial-gradient(700px 360px at 0% 100%, rgba(118, 112, 113, .07), transparent 60%),
+    linear-gradient(180deg, #f8fafc, #eef3f7);
+  border-block: 0;
+}
+
+/* Text accents: deeper blue on white */
+.section-alt .hl,
+.section-alt .eyebrow,
+.section-alt a:not(.btn):not(.card):not(.chip) { color: var(--blue-ink); }
+.section-alt a:not(.btn):not(.card):not(.chip):hover { color: var(--heading); }
+.section-alt .hl-grad { background-image: linear-gradient(90deg, var(--blue-ink), #38aee8, var(--blue-ink)); }
+.section-alt .eyebrow::before { color: var(--grey-light); }
+.section-alt .lead, .section-alt .section-head p { color: var(--muted); }
+
+/* ---------- Buttons ---------- */
+.section-alt .btn-ghost { color: var(--heading); background: #fff; border-color: var(--line-strong); }
+.section-alt .btn-ghost:hover { color: var(--heading); border-color: var(--blue); background: #f0f8fd; }
+.section-alt .btn-link { color: var(--heading); }
+.section-alt .btn-link:hover { color: var(--blue-ink); }
+
+/* ---------- Cards and surfaces ---------- */
+.section-alt .card,
+.section-alt .plan,
+.section-alt .flow-item,
+.section-alt .chip,
+.section-alt .faq details,
+.section-alt .contact-item,
+.section-alt .panel:not(.dash) {
+  background: #fff;
+  border-color: var(--line);
+  box-shadow: var(--card-shadow);
+}
+.section-alt .card:hover,
+.section-alt .plan:hover { border-color: rgba(56, 174, 232, .45); box-shadow: var(--shadow); }
+.section-alt .card .more { color: var(--blue-ink); }
+.section-alt .card .more:hover { color: var(--heading); }
+.section-alt .flow-item b,
+.section-alt .contact-item b,
+.section-alt .contact-item a { color: var(--heading); }
+.section-alt .chip { color: var(--text); }
+.section-alt .chip:hover { color: var(--heading); background: #f0f8fd; }
+.section-alt .quote-block { background: linear-gradient(90deg, rgba(56, 174, 232, .12), transparent); }
+.section-alt .quote-block, .section-alt .quote-block * { color: var(--heading); }
+.section-alt .quote-block .hl { color: var(--blue-ink); }
+.section-alt .media-frame { box-shadow: var(--shadow); }
+.section-alt .pill { background: #fff; color: var(--text); }
+
+/* Icon circles: a touch more contrast on white */
+.section-alt .ico { background: radial-gradient(circle at 30% 30%, rgba(56, 174, 232, .20), rgba(56, 174, 232, .06)); color: var(--blue-ink); }
+.section-alt .ico.grey { color: #6e6869; border-color: rgba(118, 112, 113, .45); background: radial-gradient(circle at 30% 30%, rgba(118, 112, 113, .14), transparent); }
+
+/* FAQ */
+.section-alt .faq summary { color: var(--heading); }
+.section-alt .faq details[open] { border-color: rgba(56, 174, 232, .45); background: #fff; }
+
+/* Steps */
+.section-alt .step .num { background: #fff; color: var(--blue-ink); box-shadow: 0 0 0 8px var(--bg), 0 10px 30px -10px rgba(56, 174, 232, .55); }
+.section-alt .step:hover .num { background: var(--blue); color: #04121f; }
+
+/* ---------- Package cards ---------- */
+.section-alt .plan.featured {
+  background: linear-gradient(180deg, #e8f5fd, #ffffff 55%);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px rgba(56, 174, 232, .35), 0 24px 50px -24px rgba(21, 121, 181, .45);
+}
+.section-alt .plan .price { color: var(--heading); }
+.section-alt .plan .for { color: var(--muted); }
+.section-alt .plan li svg { color: var(--blue-ink); }
+
+/* ---------- Comparison table ---------- */
+.section-alt .table-wrap { background: #fff; box-shadow: var(--shadow); }
+.section-alt .cmp .col-label { background: #fff; color: var(--text); }
+.section-alt .cmp thead th { background: #f6fafd; }
+.section-alt .cmp thead .col-label { background: #f6fafd; color: var(--grey-light); }
+.section-alt .cmp tfoot .col-label { background: #fff; }
+.section-alt .pkg-name { color: var(--heading); }
+.section-alt .cmp th.feat .pkg-name { color: var(--blue-ink); }
+.section-alt .cmp th.feat .pkg-price { color: var(--blue-ink); }
+.section-alt .cmp .feat { background: rgba(56, 174, 232, .07); }
+.section-alt .cmp thead .feat { background: rgba(56, 174, 232, .12); }
+.section-alt .cmp tbody tr:not(.group):hover td,
+.section-alt .cmp tbody tr:not(.group):hover th,
+.section-alt .cmp td.col-hover, .section-alt .cmp th.col-hover { background: #f2f8fc; }
+.section-alt .cmp tbody tr:not(.group):hover .col-label { background: #eef6fb; color: var(--heading); }
+.section-alt .cmp tbody tr:not(.group):hover td.feat,
+.section-alt .cmp td.feat.col-hover, .section-alt .cmp th.feat.col-hover { background: rgba(56, 174, 232, .15); }
+.section-alt .cmp tr.group td { background: #f1f6fa; color: var(--blue-ink); }
+.section-alt .tick { background: rgba(26, 165, 117, .10); border-color: rgba(26, 165, 117, .45); color: #12936a; }
+.section-alt .addon { background: rgba(242, 184, 75, .12); border-color: rgba(214, 150, 30, .45); color: #9a6408; }
+.section-alt .tag { color: var(--muted); }
+.section-alt .tag-on { color: #0f6aa3; background: rgba(56, 174, 232, .12); border-color: rgba(56, 174, 232, .5); }
+.section-alt .strong, .section-alt .num { color: var(--heading); }
+.section-alt .strong svg { color: var(--blue-ink); }
+.section-alt .grad { background-image: linear-gradient(90deg, var(--blue-ink), #38aee8); }
+
+/* ---------- Dark devices keep their navy look inside light bands ---------- */
+.section-alt .dash,
+.section-alt .phone,
+.section-alt .float-card {
+  --bg: #061321;
+  --bg-2: #0a1c2e;
+  --line: rgba(130, 195, 235, .13);
+  --line-strong: rgba(130, 195, 235, .26);
+  --text: #e9e7e7;
+  --muted: #a7a2a3;
+  --heading: #ffffff;
+  --grey-light: #b7b1b2;
+  color: var(--text);
+}
+.section-alt .phone { box-shadow: 0 30px 60px -25px rgba(11, 31, 51, .55); }
+.section-alt .dash { box-shadow: 0 30px 60px -25px rgba(11, 31, 51, .55); }
+
+/* ---------- Smooth hand-over between dark and light bands ---------- */
+.section-alt + .section:not(.section-alt),
+.section:not(.section-alt) + .section-alt { border-top: 0; }
+
+/* Phones: lighter edge on the pinned table column, readable swipe hint */
+@media (max-width: 720px) {
+  .section-alt .cmp .col-label { box-shadow: 6px 0 12px -8px rgba(11, 31, 51, .22); }
+  .section-alt .compare::before { color: var(--blue-ink); }
+}
+
+/* Highlighted card on white */
+.section-alt .card-accent { background: linear-gradient(160deg, #e3f3fc, #ffffff 70%); border-color: rgba(56, 174, 232, .45); }

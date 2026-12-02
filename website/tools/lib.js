@@ -208,6 +208,7 @@ ${file === '404.html' ? `<base href="${process.env.BASE_PATH || '/'}">\n<meta na
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/light.css">
 </head>
 <body>
 <header class="site-header">

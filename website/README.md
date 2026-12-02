@@ -34,6 +34,7 @@ node tools/build.js
 - `tools/build.js`: home, about, services, pricing, forms, contact, legal pages
 - `assets/css/style.css`: layout and styling, colour variables at the top, phone rules at the bottom
 - `assets/css/motion.css`: comparison tables, package cards, hover effects and animations
+- `assets/css/light.css`: the off-white bands. Any section with the class `section-alt` turns light; remove the class to make a section navy again.
 - `assets/js/main.js`: menu, scroll animations, count-ups, card tilt and spotlight, dashboard clock, form handling
 - `tools/static/`: files copied as-is into `dist/` (`send.php`, `.htaccess`, `robots.txt`). `sitemap.xml` is generated.
 - The legal pages are generated from the text extracted from the live site in `../bontech-site/pages/`. "[Company Name]" is replaced with "BonTech Security".
