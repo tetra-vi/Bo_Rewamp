@@ -192,7 +192,7 @@ function layout({ file, title, description, body, active = '' }) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+${file === '404.html' ? `<base href="${process.env.BASE_PATH || '/'}">\n<meta name="robots" content="noindex">\n` : ''}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta property="og:title" content="${title}">

@@ -64,6 +64,18 @@ What the live site relies on:
 - **`send.php`** emails form submissions from `no-reply@bontech.fr` to `info@bontech.fr`. Without PHP, forms fall back to opening the visitor's email app.
 - **`.htaccess`** forces HTTPS and redirects the old WordPress URLs to the new pages, keeping search rankings.
 
+### GitHub Pages (preview site)
+
+Every push to `main` builds the site and publishes it to GitHub Pages at **https://tetra-vi.github.io/Bo_Rewamp/**, using the workflow in [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml). Progress is shown in the repository's **Actions** tab, and a run can also be started by hand there (**Run workflow**).
+
+One-time setup: in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
+
+Differences from Hostinger:
+
+- GitHub Pages has no PHP, so `send.php` is left out and the forms open the visitor's email app instead of sending directly.
+- `.htaccess` is left out too, so there are no redirects from old WordPress URLs.
+- Pages point search engines to bontech.fr as the main address (canonical links), so this copy is not indexed as a duplicate.
+
 ## Not in this repository
 
 These are excluded by [.gitignore](.gitignore) and can be recreated:

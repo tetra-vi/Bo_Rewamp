@@ -1,0 +1,71 @@
+# Builds the BonTech website and publishes it to GitHub Pages.
+# Runs on every push to main, and can be started by hand from the Actions tab.
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deployment at a time; a newer push replaces a queued one,
+# but a deployment already in progress is allowed to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Read the Pages settings
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build the site
+        # BASE_PATH is the sub-folder the site is served from, e.g. /Bo_Rewamp/
+        # (just / once a custom domain is set). The 404 page uses it for its links.
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+        run: node website/tools/build.js
+
+      - name: Remove files that only work on Hostinger
+        # GitHub Pages has no PHP and ignores .htaccess. Without send.php the
+        # forms fall back to opening the visitor's email app.
+        run: rm -f website/dist/send.php website/dist/.htaccess
+
+      - name: Check the build output
+        run: |
+          count=$(ls website/dist/*.html | wc -l)
+          echo "Built $count pages"
+          test "$count" -ge 16
+          test -f website/dist/index.html
+          test -f website/dist/404.html
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
